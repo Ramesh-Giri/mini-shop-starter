@@ -81,6 +81,8 @@ code .
 If the `code` command is unavailable, choose **File → Open Folder** in VS Code and select `my-shop`.
 If your teacher gave you a folder instead, copy the whole folder, including hidden files, and rename your copy.
 
+For class, start with [the Claude Code workflow](docs/WORKFLOW.md). Keep planning notes until Claude starts your planning branch.
+
 ## Plan your shop with free Claude chat
 
 Start a new chat in [Claude](https://claude.ai/).
@@ -127,6 +129,7 @@ my-shop/
 ├── .gitignore                       Keeps local settings and build files out of Git
 ├── docs/                            Shop plan, style, setup and milestones
 │   └── features/                    A guide and checklist for each feature
+├── .claude/commands/                Class commands for GitHub and review
 ├── .claude/skills/                  Review instructions for your assistant
 ├── src/                             React app code goes here
 │   ├── features/                    Screens and data helpers grouped by task
@@ -155,21 +158,17 @@ Open the whole shop folder so your tool can read the [project rules](AGENTS.md).
 | Gemini CLI | [GEMINI.md](GEMINI.md) points to AGENTS.md |
 | GitHub Copilot | [.github/copilot-instructions.md](.github/copilot-instructions.md) points to AGENTS.md |
 
-### The golden loop
+### The class workflow
 
-1. **Read** the [docs index](docs/README.md), your plan and the current feature guide.
-2. **Plan** one small change and review the assistant's plan.
-3. **Build** only that step and ask the assistant to get permission before installing packages.
-4. **Test** on your laptop at 360px, 412px, 768px and 1024px, in that order.
-   From milestone 2, repeat every change on a real phone too.
-5. **Run the skills** below and fix any failed checks.
-   Ask what changed, what you should see and which checks remain untested.
-6. **Commit** the files you reviewed to save a checkpoint.
-   Run `/security-check` before every push to GitHub.
+Follow [How we work](docs/WORKFLOW.md) in Claude Code. Install GitHub CLI and sign in first.
+Run `/setup-board`, check the proposed issues and use `/start-task 1` for the planning issue.
+Use the numbers Claude shows you. Review each plan, test one small change and save evidence.
+Run `/finish-task`. Your classmate runs `/review-pr <number>`. After merge, run `/done`.
+Use `/add-task` for a new idea. Claude handles Git and GitHub after you agree.
 
 ### Prompts to try one at a time
 
-Start with the [catalogue guide](docs/features/catalog.md).
+After planning, start the catalogue issue with `/start-task` and use the [catalogue guide](docs/features/catalog.md).
 
 > Read AGENTS.md and plan step 1 using my products and the setup guide.
 > Show a catalogue and details without a cart yet.
@@ -180,7 +179,7 @@ After reviewing the plan, ask for the first small change.
 > Ask before installing anything.
 > Show me how to run the app and what I should see.
 
-When the catalogue works, try the [phone guide](docs/features/mobile.md).
+After the catalogue merges, start the phone issue and try the [phone guide](docs/features/mobile.md).
 
 > Guide me through milestone 2 only.
 > Show me which address to open and how to check the last card on my phone.
@@ -301,7 +300,7 @@ See the [checkout guide](docs/features/checkout.md) for the start and verificati
 
 Follow [docs/DEPLOY.md](docs/DEPLOY.md) for the full checklist.
 
-1. Check that local secrets are excluded, run `/security-check` and push your work to GitHub.
+1. Use `/finish-task` for the security check and push. Wait for classmate review and merge.
 2. Import the repository into Vercel and choose the folder containing `package.json` and `api/`.
 3. Select Vite, use `npm run build` as the build command and publish `dist`.
 4. Set the variables in Vercel for each environment you use and deploy.
