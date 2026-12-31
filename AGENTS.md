@@ -5,11 +5,11 @@ This file is the single source of project rules.
 
 ## How we work
 
-- Follow [the class workflow](docs/WORKFLOW.md). Use `/setup-board` once and `/add-task` for new work.
-- Always start from an issue with a **Done when** checklist. Use `/start-task` and one branch per issue, `task/<number>-<short-name>`. Never commit to main.
-- Plan first, wait for approval and build one small step. Record choices in [DECISIONS.md](docs/DECISIONS.md). Test at 360, 412, 768 and 1024 px and on a phone. Save evidence.
-- Show commands and ask before creating or changing anything on GitHub. Use `/finish-task`, a classmate's `/review-pr`, then `/done` after merge.
-- Never approve or merge on the student's behalf. Only the independent reviewer may approve and explicitly direct the merge of the version they reviewed.
+- When the student asks for a GitHub step, follow [docs/WORKFLOW.md](docs/WORKFLOW.md). Students write their own requests using [docs/PROMPTS.md](docs/PROMPTS.md).
+- Always work from an issue with a **Done when** checklist. Use one branch per issue, `task/<number>-<short-name>`. Never commit to main.
+- Plan first. Wait for the student's yes and build one small step. Record decisions in [docs/DECISIONS.md](docs/DECISIONS.md). Test at 360, 412, 768 and 1024 px and on a phone. Save evidence.
+- Show commands first and ask before creating or changing anything on GitHub. Wait for a clear yes.
+- Never approve or merge for the student. Only the independent human reviewer approves and merges the version they tested.
 - Keep secrets out of chat, issues and commits.
 
 ## Work in small steps
